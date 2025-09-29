@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Chain - Decentralized Investment Platform</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.7.6/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Homepage -->
+    <div id="homepage">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <nav class="navbar">
+                    <a href="#" class="logo">Investment Chain</a>
+                    <ul class="nav-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="admin/" class="btn btn-primary">Admin</a></li>
+                        <li><button id="connectWalletHome" class="btn btn-secondary">Connect Wallet</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Decentralized Investment Platform</h1>
+                <p>Invest in the future with our secure, blockchain-based investment platform. Earn up to 5% annual returns with smart contract protection.</p>
+                <button class="btn" onclick="document.getElementById('registerModal').style.display='flex'">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="container">
+            <h2 class="section-title">Why Choose Investment Chain?</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>5%</h3>
+                    <p>Annual Interest Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h3>365</h3>
+                    <p>Days Investment Term</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p>Smart Contract Security</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Platform Availability</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="card">
+                <div class="card-body">
+                    <div class="steps">
+                        <div class="step">
+                            <h3>1. Connect Wallet</h3>
+                            <p>Connect your Metamask wallet to the platform</p>
+                        </div>
+                        <div class="step">
+                            <h3>2. Create Account</h3>
+                            <p>Register for an account with your Ethereum address</p>
+                        </div>
+                        <div class="step">
+                            <h3>3. Invest</h3>
+                            <p>Make your investment with ETH cryptocurrency</p>
+                        </div>
+                        <div class="step">
+                            <h3>4. Earn Returns</h3>
+                            <p>Withdraw your investment plus interest after 1 year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="card">
+                <div class="card-body">
+                    <p>Have questions about our platform? Get in touch with our team.</p>
+                    <p>Email: support@investmentchain.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2023 Investment Chain. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <nav class="navbar">
+                    <a href="#" class="logo">Investment Chain</a>
+                    <div class="metamask-status" id="walletStatus">
+                        <span class="metamask-disconnected">
+                            <i class="fas fa-circle"></i>
+                        </span>
+                        Not Connected
+                    </div>
+                    <button id="connectWallet" class="btn btn-primary">Connect Wallet</button>
+                    <button id="logoutBtn" class="btn btn-danger">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="container">
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <h3>Dashboard</h3>
+                    <ul>
+                        <li><a href="#" class="active"><i class="fas fa-home"></i> Overview</a></li>
+                        <li><a href="#" onclick="openInvestmentModal()"><i class="fas fa-coins"></i> Make Investment</a></li>
+                        <li><a href="#"><i class="fas fa-history"></i> Investment History</a></li>
+                        <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 id="userWelcome">Welcome, User!</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>Email: <span id="userEmail">user@example.com</span></p>
+                            <p>Ethereum Address: <span id="userAddress">0x0000000000000000000000000000000000000000</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Investment Stats -->
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3 id="totalInvested">0.0000</h3>
+                            <p>Total Invested (ETH)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalExpected">0.0000</h3>
+                            <p>Expected Returns (ETH)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="activeInvestments">0</h3>
+                            <p>Active Investments</p>
+                        </div>
+                    </div>
+
+                    <!-- Investments List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Your Investments</h3>
+                        </div>
+                        <div class="card-body" id="investmentsList">
+                            <p>Loading investments...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2023 Investment Chain. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Login</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="loginForm" class="modal-body">
+                <div class="form-group">
+                    <label for="loginUsername">Username or Email</label>
+                    <input type="text" id="loginUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('loginModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="registerForm" class="modal-body">
+                <div class="form-group">
+                    <label for="registerEthereum">Ethereum Address</label>
+                    <input type="text" id="registerEthereum" class="form-control" placeholder="0x..." required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerFullName">Full Name (Optional)</label>
+                    <input type="text" id="registerFullName" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Phone (Optional)</label>
+                    <input type="text" id="registerPhone" class="form-control">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('registerModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Make Investment</h3>
+                <button class="close">&times;</button>
+            </div>
+            <form id="investmentForm" class="modal-body">
+                <div class="form-group">
+                    <label for="investmentAmount">Investment Amount (ETH)</label>
+                    <input type="number" id="investmentAmount" class="form-control" step="0.01" min="0.01" max="100" required>
+                    <div class="investment-amount">Minimum: 0.01 ETH | Maximum: 100 ETH</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('investmentModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn btn-success">Invest Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

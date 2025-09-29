@@ -1,0 +1,28 @@
+{
+  "name": "investment-chain",
+  "version": "1.0.0",
+  "description": "A complete investment platform with Ethereum smart contracts, PHP backend, MySQL database, and admin panel.",
+  "main": "index.js",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate",
+    "test": "truffle test",
+    "deploy": "php deploy.php"
+  },
+  "keywords": [
+    "ethereum",
+    "smart-contract",
+    "investment",
+    "php",
+    "mysql",
+    "blockchain"
+  ],
+  "author": "Investment Chain Team",
+  "license": "MIT",
+  "dependencies": {
+    "web3": "^1.7.6"
+  },
+  "devDependencies": {
+    "truffle": "^5.10.0"
+  }
+}

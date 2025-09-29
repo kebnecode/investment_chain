@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Database
+*.sql
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Composer
+composer.phar
+vendor/
+
+# Temporary files
+tmp/
+temp/
+
+# Backup files
+*.bak
+*.backup
+
+# Compiled contracts
+contracts/build/
+
+# Truffle
+build/
+coverage/
+.coverage_cache/
+
+# npm
+package-lock.json
+yarn.lock
